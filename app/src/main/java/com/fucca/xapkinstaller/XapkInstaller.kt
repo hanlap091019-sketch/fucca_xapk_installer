@@ -99,6 +99,7 @@ object XapkInstaller {
                 pendingIntentFlags
             )
 
+            InstallResultReceiver.clearPendingEvent()
             session.commit(pendingIntent.intentSender)
             obbWarning
         } catch (t: Throwable) {

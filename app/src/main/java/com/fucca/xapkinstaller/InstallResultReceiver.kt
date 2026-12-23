@@ -9,7 +9,36 @@ import android.os.Build
 class InstallResultReceiver : BroadcastReceiver() {
 
     companion object {
-        var listener: ((InstallEvent) -> Unit)? = null
+        @Volatile
+        private var listener: ((InstallEvent) -> Unit)? = null
+
+        @Volatile
+        private var pendingEvent: InstallEvent? = null
+
+        fun setListener(callback: ((InstallEvent) -> Unit)?) {
+            listener = callback
+            if (callback != null) {
+                val event = pendingEvent
+                if (event != null) {
+                    pendingEvent = null
+                    callback(event)
+                }
+            }
+        }
+
+        fun clearPendingEvent() {
+            pendingEvent = null
+        }
+
+        private fun dispatch(event: InstallEvent) {
+            val currentListener = listener
+            if (currentListener != null) {
+                currentListener(event)
+            } else {
+                // Only buffer terminal events or latest pending action so it can be delivered on resume
+                pendingEvent = event
+            }
+        }
     }
 
     override fun onReceive(context: Context, intent: Intent) {
@@ -32,16 +61,16 @@ class InstallResultReceiver : BroadcastReceiver() {
                     confirmIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     context.startActivity(confirmIntent)
                 }
-                listener?.invoke(InstallEvent.PendingUserAction(rawMessage))
+                dispatch(InstallEvent.PendingUserAction(rawMessage))
             }
 
             PackageInstaller.STATUS_SUCCESS -> {
-                listener?.invoke(InstallEvent.Success)
+                dispatch(InstallEvent.Success)
             }
 
             else -> {
                 val friendlyMessage = mapErrorMessage(status, rawMessage)
-                listener?.invoke(InstallEvent.Error(status, friendlyMessage))
+                dispatch(InstallEvent.Error(status, friendlyMessage))
             }
         }
     }

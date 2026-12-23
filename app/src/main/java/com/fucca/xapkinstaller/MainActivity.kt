@@ -52,14 +52,14 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updatePermissionBanner()
-        InstallResultReceiver.listener = { event ->
+        InstallResultReceiver.setListener { event ->
             runOnUiThread { onInstallEvent(event) }
         }
     }
 
     override fun onPause() {
         super.onPause()
-        InstallResultReceiver.listener = null
+        InstallResultReceiver.setListener(null)
     }
 
     private fun setupListeners() {
