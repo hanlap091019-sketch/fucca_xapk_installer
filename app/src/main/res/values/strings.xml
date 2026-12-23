@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fucca XAPK Installer</string>
+    <string name="subtitle">Hỗ trợ .XAPK, .APKS, .APKM và gói Split APK</string>
+    <string name="btn_pick_file">Chọn tệp XAPK / APKS</string>
+    <string name="btn_install">Cài đặt ngay</string>
+    <string name="btn_change_file">Chọn tệp khác</string>
+    <string name="btn_clear_cache">Xóa bộ nhớ đệm</string>
+    <string name="empty_title">Chưa chọn gói cài đặt</string>
+    <string name="empty_desc">Chọn một tệp .xapk, .apks, .apkm hoặc .zip từ bộ nhớ máy để xem thông tin và cài đặt.</string>
+    <string name="permission_banner">Cần cấp quyền cài đặt ứng dụng từ nguồn này trước khi cài XAPK.</string>
+    <string name="btn_grant_permission">Cấp quyền</string>
+</resources>
